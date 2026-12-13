@@ -12,9 +12,9 @@
   },
   "workers_dev": true,
   "preview_urls": true,
-  // Added at cutover, once the Vercel DNS records are removed:
-  // "routes": [
-  //   { "pattern": "talhamangarah.com", "custom_domain": true },
-  //   { "pattern": "www.talhamangarah.com", "custom_domain": true }
-  // ]
+  // Custom domains: Cloudflare creates the DNS records and certificates for these.
+  "routes": [
+    { "pattern": "talhamangarah.com", "custom_domain": true },
+    { "pattern": "www.talhamangarah.com", "custom_domain": true },
+  ],
 }
