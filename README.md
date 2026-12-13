@@ -55,5 +55,5 @@ permission) and `CLOUDFLARE_ACCOUNT_ID`. Optional repo variable: `CF_ANALYTICS_T
 
 ## History
 
-The previous Astro 4 + Vercel site (2024) is preserved on the `archive/2024` branch and the
+The previous Astro 4 + Vercel site (2024) is preserved on the `archive-2024` branch and the
 `v1-2024` tag. An older site lives on the `archive` branch.
