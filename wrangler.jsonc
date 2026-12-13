@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "talha-mangarah-website",
+  "compatibility_date": "2026-12-01",
+  // Static-only Worker: Cloudflare serves ./dist directly, no Worker script runs (free, unlimited static requests).
+  "assets": {
+    "directory": "./dist",
+    // /blog and /blog/ both resolve (redirects to the trailing-slash form)
+    "html_handling": "auto-trailing-slash",
+    // Serve dist/404.html with a 404 status for unknown paths
+    "not_found_handling": "404-page",
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  // Added at cutover, once the Vercel DNS records are removed:
+  // "routes": [
+  //   { "pattern": "talhamangarah.com", "custom_domain": true },
+  //   { "pattern": "www.talhamangarah.com", "custom_domain": true }
+  // ]
+}

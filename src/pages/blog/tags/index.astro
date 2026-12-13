@@ -1,0 +1,19 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { getPosts, getTags, tagSlug } from "../../../lib/posts";
+
+const tags = getTags(await getPosts());
+---
+
+<Base title="Tags | Talha Mangarah" description="All blog tags.">
+  <h1>Tags</h1>
+  <ul class="tags large">
+    {[...tags].map(([tag, posts]) => (
+      <li>
+        <a href={`/blog/tags/${tagSlug(tag)}/`}>
+          #{tag} <span class="muted">{posts.length}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,46 @@
+---
+import FormattedDate from "./FormattedDate.astro";
+import Icon from "./Icon.astro";
+import { getRevisions } from "../lib/git";
+import { REPO_URL } from "../consts";
+
+interface Props {
+  filePath: string;
+}
+const { filePath } = Astro.props;
+const revisions = getRevisions(filePath);
+const historyUrl = `${REPO_URL}/commits/HEAD/${filePath}`;
+---
+
+{revisions.length > 0 && (
+  <details class="revisions" data-pagefind-ignore>
+    <summary>
+      <Icon name="history" size={16} />
+      Revision history
+      <span class="muted">
+        · {revisions.length} {revisions.length === 1 ? "version" : "versions"}, last changed{" "}
+        <FormattedDate date={revisions[0].date} />
+      </span>
+    </summary>
+    <p class="muted small">
+      This post is stored in git, so every edit is kept. Click a change to see the diff, or view the post
+      exactly as it was at that point.
+    </p>
+    <ol>
+      {revisions.map((rev) => (
+        <li>
+          <FormattedDate date={rev.date} />
+          <a href={`${REPO_URL}/commit/${rev.hash}`} rel="noopener noreferrer">
+            {rev.subject}
+          </a>
+          <a class="muted small" href={`${REPO_URL}/blob/${rev.hash}/${filePath}`} rel="noopener noreferrer">
+            view this version
+          </a>
+        </li>
+      ))}
+    </ol>
+    <a class="small" href={historyUrl} rel="noopener noreferrer">
+      Full history on GitHub →
+    </a>
+  </details>
+)}
