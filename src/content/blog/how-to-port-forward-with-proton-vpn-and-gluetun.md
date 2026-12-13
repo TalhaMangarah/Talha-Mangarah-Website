@@ -2,9 +2,12 @@
 title: "How to port forward with Proton VPN and Gluetun (built in NAT-PMP)"
 description: "Guide on how to port forward with Proton VPN and Gluetun which now has NAT-PMP functionality built in."
 pubDate: "Jul 08 2023"
+updatedDate: "Dec 13 2026"
 heroImage: "/assets/posts/port-forward-gluetun-protonvpn/gluetun-protonvpn.jpg"
 categories: self-hosted, docker
 ---
+
+> **Update (December 2026):** Gluetun now has much better native port forwarding built in. Setting `VPN_PORT_FORWARDING=on` handles the port forward with Proton VPN, and `VPN_PORT_FORWARDING_UP_COMMAND` can run a command whenever the forwarded port changes (for example, updating qBittorrent's listening port), so you likely won't need the custom script further down this guide. See the [Gluetun VPN port forwarding documentation](https://github.com/qdm12/gluetun-wiki/blob/main/setup/advanced/vpn-port-forwarding.md) for the current setup. The original guide is kept below for reference.
 
 Due to recent changes with Mullvad, they no longer allow port forwarding which I was using extensively for qBittorrent. Therefore, as I was already using Proton Mail, I thought I would just switch to Proton VPN after the port forward deactivation on Mullvad. Proton VPN uses NAT-PMP for port forwarding so setting it up is a little different to how it was done with Mullvad. There was a tool I saw by soxfor called [qbittorrent-natmap](https://github.com/soxfor/qbittorrent-natmap) but luckily, NAT-PMP was implemented directly within Gluetun ([PR](https://github.com/qdm12/gluetun/pull/1543) & [GitHub issue](https://github.com/qdm12/gluetun/issues/1488)). This guide is tailored to Proton VPN but you may still find this guide helpful for other VPN providers, be sure to check the [Gluetun Wiki](https://github.com/qdm12/gluetun-wiki) too.
 
