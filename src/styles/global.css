@@ -10,8 +10,11 @@
   --code-bg: #eeeef2;
   --radius: 0.5rem;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  --width: 44rem;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Outer frame (header, footer, lists) vs. comfortable reading width for long text */
+  --width: 72rem;
+  --prose: 44rem;
+  --toc: 15rem;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -365,6 +368,9 @@ main {
 }
 
 /* ---------- Prose ---------- */
+.prose {
+  max-width: var(--prose);
+}
 .prose > :first-child {
   margin-top: 0;
 }
@@ -426,7 +432,11 @@ main {
   margin: 2rem 0;
 }
 .prose .expressive-code {
-  margin: 1.25rem 0;
+  margin: 1.5rem 0;
+}
+/* Frame title / language tab and copy button */
+.prose .expressive-code .frame .header {
+  font-size: 0.8rem;
 }
 
 /* ---------- Revision history ---------- */
@@ -476,6 +486,7 @@ main {
 
 /* ---------- Pagefind search UI ---------- */
 #search {
+  max-width: 48rem;
   --pagefind-ui-primary: var(--accent);
   --pagefind-ui-text: var(--fg);
   --pagefind-ui-background: var(--bg);
@@ -484,4 +495,118 @@ main {
   --pagefind-ui-border-radius: 8px;
   --pagefind-ui-font: var(--font-sans);
   margin-top: 1rem;
+}
+
+/* ---------- Wide post list: date column on the left ---------- */
+@media (min-width: 561px) {
+  .post-list li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .post-list .post-meta {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .post-list .post-link {
+    grid-column: 2;
+  }
+  .post-desc {
+    max-width: 65ch;
+  }
+}
+
+/* ---------- Post page: reading column + table of contents ---------- */
+.post-main {
+  max-width: var(--prose);
+  margin-inline: auto;
+  min-width: 0;
+}
+.post-aside {
+  display: none;
+}
+.toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.toc li.depth-3 {
+  padding-left: 0.9rem;
+}
+.toc a {
+  display: block;
+  padding: 0.3rem 0;
+  color: var(--fg-muted);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc a:hover {
+  color: var(--fg);
+}
+.toc-inline {
+  margin: 0 0 2rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.925rem;
+}
+.toc-inline summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.toc-inline[open] summary {
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 1100px) {
+  .post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, var(--prose)) var(--toc);
+    gap: 4rem;
+    justify-content: center;
+  }
+  .post-main {
+    margin-inline: 0;
+  }
+  .toc-inline {
+    display: none;
+  }
+  .post-aside {
+    display: block;
+  }
+  .toc-sidebar {
+    position: sticky;
+    top: 2rem;
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    padding-left: 1rem;
+    border-left: 1px solid var(--border);
+    font-size: 0.875rem;
+  }
+  .toc-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .toc-sidebar a.active {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .toc-top {
+    margin-top: 1rem;
+    font-size: 0.8rem;
+  }
+  /* Let top-level code blocks and images use a little of the gutter */
+  .post-main .prose > .expressive-code,
+  .post-main .hero {
+    margin-inline: -1.5rem;
+    width: calc(100% + 3rem);
+  }
+  .post-main .prose > .expressive-code,
+  .post-main .hero {
+    max-width: none;
+  }
 }

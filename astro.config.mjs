@@ -17,10 +17,29 @@ export default defineConfig({
       // Follow the site's light/dark toggle (data-theme on <html>)
       themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
       useDarkModeMediaQuery: false,
+      defaultProps: {
+        // Wrap long lines instead of scrolling sideways. Continuation lines keep the
+        // original indent plus a 2-char hanging indent so they read as one line.
+        // (The copy button always copies the original, unwrapped code.)
+        wrap: true,
+        preserveIndent: true,
+        hangingIndent: 2,
+        // Shell sessions often contain column-aligned output (lsblk, ls -l...) that
+        // wrapping would scramble, so those scroll horizontally instead.
+        overridesByLang: {
+          "bash,sh,shell,zsh,console,shellsession,powershell,txt,text,plaintext,ansi": { wrap: false },
+        },
+      },
       styleOverrides: {
         borderRadius: "0.5rem",
-        codeFontSize: "0.85rem",
-        frames: { shadowColor: "transparent" },
+        borderColor: "var(--border)",
+        codeFontFamily: "var(--font-mono)",
+        codeFontSize: "0.875rem",
+        codeLineHeight: "1.7",
+        codePaddingBlock: "1rem",
+        codePaddingInline: "1.25rem",
+        uiFontFamily: "var(--font-sans)",
+        frames: { shadowColor: "transparent", frameBoxShadowCssValue: "none" },
       },
     }),
     mdx(),

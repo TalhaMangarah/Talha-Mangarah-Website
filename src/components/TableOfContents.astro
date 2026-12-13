@@ -1,0 +1,71 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+  /** "sidebar" = sticky list beside the post (wide screens); "inline" = collapsible box above it */
+  variant: "sidebar" | "inline";
+}
+const { variant } = Astro.props;
+const headings = Astro.props.headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{headings.length >= 2 &&
+  (variant === "sidebar" ? (
+    <nav class="toc toc-sidebar" aria-label="Table of contents" data-pagefind-ignore>
+      <p class="toc-title">On this page</p>
+      <ol>
+        {headings.map((h) => (
+          <li class={`depth-${h.depth}`}>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))}
+      </ol>
+      <a href="#top" class="toc-top">
+        Back to top ↑
+      </a>
+    </nav>
+  ) : (
+    <details class="toc toc-inline" data-pagefind-ignore>
+      <summary>On this page</summary>
+      <ol>
+        {headings.map((h) => (
+          <li class={`depth-${h.depth}`}>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  ))}
+
+<script>
+  // Highlight the section currently being read in the sidebar.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc-sidebar a[href^='#']:not(.toc-top)")];
+  const targets = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((el): el is HTMLElement => !!el);
+
+  if (targets.length) {
+    const setActive = () => {
+      // Last heading that has scrolled past ~1/4 of the viewport height
+      const line = window.innerHeight * 0.25;
+      let current = targets[0];
+      for (const t of targets) if (t.getBoundingClientRect().top <= line) current = t;
+      links.forEach((a) => a.classList.toggle("active", a.hash === `#${current.id}`));
+    };
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          setActive();
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+    setActive();
+  }
+</script>
