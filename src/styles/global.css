@@ -301,9 +301,19 @@ main {
 }
 .post-list .post-meta {
   flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
   font-size: 0.85rem;
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
+}
+.post-updated {
+  font-size: 0.8rem;
+}
+/* On narrow screens the dates sit on one line: "8 Jul 2023 · Updated 13 Dec 2026" */
+.post-updated::before {
+  content: "· ";
 }
 @media (max-width: 560px) {
   .post-list li {
@@ -501,12 +511,18 @@ main {
 @media (min-width: 561px) {
   .post-list li {
     display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-columns: 9.5rem minmax(0, 1fr);
     gap: 1.5rem;
   }
   .post-list .post-meta {
     grid-column: 1;
     grid-row: 1;
+    flex-direction: column;
+    line-height: 1.5;
+    padding-top: 0.15rem;
+  }
+  .post-updated::before {
+    content: none;
   }
   .post-list .post-link {
     grid-column: 2;
@@ -609,4 +625,38 @@ main {
   .post-main .hero {
     max-width: none;
   }
+}
+
+/* ---------- Sort control ---------- */
+.sort-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 1.25rem 0 0;
+}
+.sort-control[hidden] {
+  display: none;
+}
+.sort-control span {
+  margin-right: 0.25rem;
+}
+.sort-control button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+.sort-control button:hover {
+  color: var(--fg);
+  border-color: var(--fg-muted);
+}
+.sort-control button[aria-pressed="true"] {
+  color: var(--fg);
+  background: var(--bg-soft);
+  border-color: var(--fg-muted);
 }
