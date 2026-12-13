@@ -15,5 +15,5 @@ const { tag, posts } = Astro.props as { tag: string; posts: Post[] };
     All tags
   </a>
   <h1>#{tag}</h1>
-  <PostList posts={posts} />
+  <PostList posts={posts} sortable />
 </Base>

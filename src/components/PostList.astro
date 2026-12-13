@@ -4,20 +4,92 @@ import type { Post } from "../lib/posts";
 
 interface Props {
   posts: Post[];
+  /** Show a sort control (newest / oldest / recently updated). Needs JS; without it the list stays newest first. */
+  sortable?: boolean;
 }
-const { posts } = Astro.props;
+const { posts, sortable = false } = Astro.props;
+
+const sorts = [
+  { key: "newest", label: "Newest" },
+  { key: "oldest", label: "Oldest" },
+  { key: "updated", label: "Recently updated" },
+];
 ---
 
-<ul class="post-list">
-  {posts.map((post) => (
-    <li>
-      <a href={`/blog/${post.id}/`} class="post-link">
-        <span class="post-title">{post.data.title}</span>
-        <span class="post-desc">{post.data.description}</span>
-      </a>
-      <span class="post-meta">
-        <FormattedDate date={post.data.pubDate} />
-      </span>
-    </li>
-  ))}
-</ul>
+<sortable-posts>
+  {sortable && posts.length > 1 && (
+    <div class="sort-control" role="group" aria-label="Sort posts" hidden>
+      <span class="muted small">Sort:</span>
+      {sorts.map((s, i) => (
+        <button type="button" data-sort={s.key} aria-pressed={i === 0 ? "true" : "false"}>
+          {s.label}
+        </button>
+      ))}
+    </div>
+  )}
+  <ul class="post-list">
+    {posts.map((post) => {
+      const { pubDate, updatedDate } = post.data;
+      return (
+        <li data-published={pubDate.valueOf()} data-updated={(updatedDate ?? pubDate).valueOf()}>
+          <a href={`/blog/${post.id}/`} class="post-link">
+            <span class="post-title">{post.data.title}</span>
+            <span class="post-desc">{post.data.description}</span>
+          </a>
+          <span class="post-meta">
+            <FormattedDate date={pubDate} />
+            {updatedDate && (
+              <span class="post-updated">
+                Updated <FormattedDate date={updatedDate} />
+              </span>
+            )}
+          </span>
+        </li>
+      );
+    })}
+  </ul>
+</sortable-posts>
+
+<script>
+  type SortKey = "newest" | "oldest" | "updated";
+  const SORT_KEYS: SortKey[] = ["newest", "oldest", "updated"];
+
+  class SortablePosts extends HTMLElement {
+    connectedCallback() {
+      const control = this.querySelector<HTMLElement>(".sort-control");
+      const list = this.querySelector<HTMLUListElement>(".post-list");
+      if (!control || !list) return;
+      control.hidden = false;
+
+      const buttons = [...control.querySelectorAll<HTMLButtonElement>("button[data-sort]")];
+      const apply = (key: SortKey) => {
+        const items = [...list.children] as HTMLLIElement[];
+        const num = (li: HTMLLIElement, attr: string) => Number(li.dataset[attr]);
+        items.sort((a, b) => {
+          if (key === "oldest") return num(a, "published") - num(b, "published");
+          if (key === "updated")
+            return num(b, "updated") - num(a, "updated") || num(b, "published") - num(a, "published");
+          return num(b, "published") - num(a, "published");
+        });
+        list.append(...items);
+        buttons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.sort === key)));
+      };
+
+      buttons.forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.sort as SortKey;
+          apply(key);
+          // Keep the choice in the URL so a sorted view can be shared/bookmarked
+          const url = new URL(location.href);
+          if (key === "newest") url.searchParams.delete("sort");
+          else url.searchParams.set("sort", key);
+          history.replaceState(null, "", url);
+        }),
+      );
+
+      const initial = new URLSearchParams(location.search).get("sort") as SortKey | null;
+      if (initial && SORT_KEYS.includes(initial) && initial !== "newest") apply(initial);
+    }
+  }
+  customElements.define("sortable-posts", SortablePosts);
+</script>
