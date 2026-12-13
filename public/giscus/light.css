@@ -1,0 +1,60 @@
+/* giscus theme matching talhamangarah.com (light). Loaded inside the giscus iframe.
+   Starts from giscus' built-in "light" theme and overrides colours, font and accent. */
+@import url("https://giscus.app/themes/light.css");
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+main {
+  --color-canvas-default: #fafafa;
+  --color-canvas-overlay: #fafafa;
+  --color-canvas-subtle: #f1f1f4;
+  --color-canvas-inset: #f1f1f4;
+  --color-fg-default: #18181b;
+  --color-fg-muted: #63636e;
+  --color-fg-subtle: #63636e;
+  --color-border-default: #e4e4e9;
+  --color-border-muted: #e4e4e9;
+  --color-primer-shadow-inset: none;
+
+  --color-accent-fg: #db2777;
+  --color-accent-emphasis: #db2777;
+  --color-accent-muted: #db277766;
+  --color-accent-subtle: #db27771f;
+  --color-social-reaction-bg-reacted-hover: #db277733;
+
+  --color-btn-bg: #f1f1f4;
+  --color-btn-border: #e4e4e9;
+  --color-btn-hover-bg: #e4e4e9;
+  --color-btn-hover-border: #e4e4e9;
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #be185d; /* deeper pink: white text passes contrast in both themes */
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-bg: #9d174d;
+  --color-btn-primary-hover-border: transparent;
+  --color-btn-primary-selected-bg: #9d174d;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-disabled-text: #ffffffb3;
+  --color-btn-primary-disabled-bg: #be185d80;
+  --color-btn-primary-disabled-border: transparent;
+
+  font-family: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Match the site's rounder corners */
+main .gsc-comment-box,
+main .gsc-comment > div,
+main .gsc-reply-box,
+main .gsc-reactions-button,
+main .gsc-comment-box-textarea,
+main .btn {
+  border-radius: 0.5rem;
+}

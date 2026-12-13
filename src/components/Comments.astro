@@ -27,7 +27,15 @@ const enabled = Boolean(GISCUS.repoId && GISCUS.categoryId);
 
 <script>
   // Loads giscus lazily and keeps its theme in sync with the site toggle.
-  const theme = () => (document.documentElement.dataset.theme === "dark" ? "dark_dimmed" : "light");
+  // Custom themes in /public/giscus/ match the site's colours and font (served with CORS, see _headers).
+  // Chrome blocks giscus.app from loading stylesheets off localhost (Private Network Access),
+  // so local dev falls back to giscus' built-in themes.
+  const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const theme = () => {
+    const dark = document.documentElement.dataset.theme === "dark";
+    if (isLocal) return dark ? "dark_dimmed" : "light";
+    return `${location.origin}/giscus/${dark ? "dark" : "light"}.css`;
+  };
 
   class GiscusComments extends HTMLElement {
     connectedCallback() {
