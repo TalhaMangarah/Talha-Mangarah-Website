@@ -22,7 +22,7 @@ export const GISCUS = {
   repo: REPO,
   repoId: "MDEwOlJlcG9zaXRvcnkxOTI2MTkwNTc=",
   category: "Blog comments",
-  categoryId: "", // TODO: fill in from giscus.app
+  categoryId: "DIC_kwDOC3siMc4DNV3y",
 };
 
 /** Cloudflare Web Analytics beacon token (dashboard > Analytics > Web Analytics). Empty = disabled. */
