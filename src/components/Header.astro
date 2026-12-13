@@ -1,14 +1,52 @@
 ---
-import HeaderLink from "./HeaderLink.astro";
+import Icon from "./Icon.astro";
 import { SITE_TITLE } from "../consts";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/blog/", label: "Blog" },
+];
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 ---
 
-<header class="flex justify-between items-center py-4 text-white">
-  <h1 class="flex text-3xl font-bold">
-    <a href="/">{SITE_TITLE}</a>
-  </h1>
-  <nav class="mt-1 flex space-x-4">
-    <HeaderLink href="/">Home</HeaderLink>
-    <HeaderLink href="/blog">Blog</HeaderLink>
+<header class="site-header">
+  <a href="/" class="brand">
+    {SITE_TITLE}
+  </a>
+  <nav aria-label="Main">
+    {links.map(({ href, label }) => (
+      <a
+        href={href}
+        class:list={["nav-link", { active: isActive(href) }]}
+        aria-current={isActive(href) ? "page" : undefined}
+      >
+        {label}
+      </a>
+    ))}
+    <a href="/search/" class="icon-btn" aria-label="Search" title="Search">
+      <Icon name="search" size={18} />
+    </a>
+    <button
+      type="button"
+      class="icon-btn"
+      id="theme-toggle"
+      aria-label="Toggle dark mode"
+      title="Toggle dark mode"
+    >
+      <Icon name="sun" size={18} class="icon-sun" />
+      <Icon name="moon" size={18} class="icon-moon" />
+    </button>
   </nav>
 </header>
+
+<script>
+  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    document.dispatchEvent(new CustomEvent("themechange", { detail: next }));
+  });
+</script>

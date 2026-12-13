@@ -1,0 +1,74 @@
+---
+import { GISCUS } from "../consts";
+
+interface Props {
+  /** Stable discussion key - the post slug, so /blog/x and /blog/x/ share a thread */
+  term: string;
+}
+const { term } = Astro.props;
+const enabled = Boolean(GISCUS.repoId && GISCUS.categoryId);
+---
+
+{enabled && (
+  <section class="comments" data-pagefind-ignore aria-label="Comments">
+    <h2>Comments</h2>
+    <p class="muted small">
+      Sign in with GitHub to comment. Comments are stored in this site's GitHub Discussions.
+    </p>
+    <giscus-comments
+      data-repo={GISCUS.repo}
+      data-repo-id={GISCUS.repoId}
+      data-category={GISCUS.category}
+      data-category-id={GISCUS.categoryId}
+      data-term={term}
+    />
+  </section>
+)}
+
+<script>
+  // Loads giscus lazily and keeps its theme in sync with the site toggle.
+  // Custom themes in /public/giscus/ match the site's colours and font (served with CORS, see _headers).
+  // Chrome blocks giscus.app from loading stylesheets off localhost (Private Network Access),
+  // so local dev falls back to giscus' built-in themes.
+  const isLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const theme = () => {
+    const dark = document.documentElement.dataset.theme === "dark";
+    if (isLocal) return dark ? "dark_dimmed" : "light";
+    return `${location.origin}/giscus/${dark ? "dark" : "light"}.css`;
+  };
+
+  class GiscusComments extends HTMLElement {
+    connectedCallback() {
+      const d = this.dataset;
+      const s = document.createElement("script");
+      s.src = "https://giscus.app/client.js";
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      Object.entries({
+        repo: d.repo,
+        "repo-id": d.repoId,
+        category: d.category,
+        "category-id": d.categoryId,
+        mapping: "specific",
+        term: d.term,
+        strict: "1",
+        "reactions-enabled": "1",
+        "emit-metadata": "0",
+        "input-position": "top",
+        theme: theme(),
+        lang: "en",
+        loading: "lazy",
+      }).forEach(([k, v]) => s.setAttribute(`data-${k}`, v ?? ""));
+      this.appendChild(s);
+
+      document.addEventListener("themechange", () => {
+        const frame = this.querySelector<HTMLIFrameElement>("iframe.giscus-frame");
+        frame?.contentWindow?.postMessage(
+          { giscus: { setConfig: { theme: theme() } } },
+          "https://giscus.app",
+        );
+      });
+    }
+  }
+  customElements.define("giscus-comments", GiscusComments);
+</script>

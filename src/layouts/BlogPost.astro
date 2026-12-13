@@ -1,47 +1,66 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
+import type { MarkdownHeading } from "astro";
+import Base from "./Base.astro";
 import FormattedDate from "../components/FormattedDate.astro";
-import { SITE_TITLE } from "../consts";
+import TagList from "../components/TagList.astro";
+import RevisionHistory from "../components/RevisionHistory.astro";
+import Comments from "../components/Comments.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import Icon from "../components/Icon.astro";
+import type { Post } from "../lib/posts";
 
-type Props = CollectionEntry<"blog">["data"];
-
-const { title, description, pubDate, updatedDate, heroImage, categories } = Astro.props;
+interface Props {
+  post: Post;
+  headings: MarkdownHeading[];
+  minutesRead?: string;
+}
+const { post, headings, minutesRead } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, categories } = post.data;
 ---
 
-<html lang="en">
-  <head>
-    <BaseHead title={`${SITE_TITLE} | ${title}`} description={description} />
-  </head>
-  <body class="flex h-full min-h-screen flex-row justify-center bg-primary px-4 py-4 text-white antialiased md:px-6 md:py-4">
-    <div class="flex w-full max-w-4xl flex-col">
-    <Header />
-    <main class="flex flex-grow flex-col place-content-center mt-2 mb-2 md:my-2">
-      <div class="flex flex-grow flex-col my-auto w-full max-w-4xl gap-10 rounded-2xl bg-tertiary p-6 text-base drop-shadow-2xl">
-      <article class="prose prose-headings:text-white prose-p:text-white prose-ul:text-white prose-li:text-white prose-ol:text-white prose-a:text-blue-300 prose-code:bg-code_bg prose-code:p-0.5 prose-code:rounded prose-code:text-[#79B8FF] prose-code:font-light prose-time:text-white prose-code:before:content-none prose-code:after:content-none prose-pre:rounded prose-pre:px-2 prose-pre:py-1 prose-img:rounded-md max-w-none">
-        <div class="flex justify-center items-center">
-        {heroImage && <img src={heroImage} class="h-auto max-w-full rounded-lg mt-0.5" loading="lazy" decoding="async" alt="" />}
+<Base
+  title={`${title} | Talha Mangarah`}
+  description={description}
+  image={`/og/${post.id}.png`}
+  type="article"
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={pubDate.toISOString()} />
+    {updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
+  </Fragment>
+  <div class="post-layout">
+    <div class="post-main">
+      <article data-pagefind-body>
+        <a href="/blog/" class="back muted small" data-pagefind-ignore>
+          <Icon name="arrow-left" size={14} /> All posts
+        </a>
+        <header class="post-header">
+          <h1>{title}</h1>
+          <p class="post-meta" data-pagefind-ignore>
+            <FormattedDate date={pubDate} />
+            {minutesRead && <span> · {minutesRead}</span>}
+            {updatedDate && (
+              <span>
+                {" "}
+                · Updated <FormattedDate date={updatedDate} />
+              </span>
+            )}
+          </p>
+          <div data-pagefind-ignore>
+            <TagList tags={categories} />
+          </div>
+        </header>
+        {heroImage && <img src={heroImage} alt="" class="hero" decoding="async" />}
+        <TableOfContents headings={headings} variant="inline" />
+        <div class="prose">
+          <slot />
         </div>
-        <h1 class="title text-3xl text-center">{title}</h1>
-        <h3 class="mb-1">{categories}</h3>
-        <div class="text-white">
-        <FormattedDate date={pubDate} />
-        </div>
-        {
-          updatedDate && (
-            <div class="last-updated-on">
-              Last updated on <FormattedDate date={updatedDate} />
-            </div>
-          )
-        }
-        <hr />
-        <slot />
       </article>
-      </div>
-    </main>
-    <Footer />
+      {post.filePath && <RevisionHistory filePath={post.filePath} />}
+      <Comments term={post.id} />
     </div>
-  </body>
-</html>
+    <aside class="post-aside">
+      <TableOfContents headings={headings} variant="sidebar" />
+    </aside>
+  </div>
+</Base>

@@ -1,0 +1,60 @@
+/* giscus theme matching talhamangarah.com (dark). Loaded inside the giscus iframe.
+   Starts from giscus' built-in "dark_dimmed" theme and overrides colours, font and accent. */
+@import url("https://giscus.app/themes/dark_dimmed.css");
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+main {
+  --color-canvas-default: #0c0a14;
+  --color-canvas-overlay: #0c0a14;
+  --color-canvas-subtle: #16141f;
+  --color-canvas-inset: #16141f;
+  --color-fg-default: #ececf1;
+  --color-fg-muted: #a1a1b5;
+  --color-fg-subtle: #a1a1b5;
+  --color-border-default: #272433;
+  --color-border-muted: #272433;
+  --color-primer-shadow-inset: none;
+
+  --color-accent-fg: #f472b6;
+  --color-accent-emphasis: #f472b6;
+  --color-accent-muted: #f472b666;
+  --color-accent-subtle: #f472b61f;
+  --color-social-reaction-bg-reacted-hover: #f472b633;
+
+  --color-btn-bg: #16141f;
+  --color-btn-border: #272433;
+  --color-btn-hover-bg: #272433;
+  --color-btn-hover-border: #272433;
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #be185d; /* deeper pink: white text passes contrast in both themes */
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-bg: #9d174d;
+  --color-btn-primary-hover-border: transparent;
+  --color-btn-primary-selected-bg: #9d174d;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-disabled-text: #ffffffb3;
+  --color-btn-primary-disabled-bg: #be185d80;
+  --color-btn-primary-disabled-border: transparent;
+
+  font-family: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Match the site's rounder corners */
+main .gsc-comment-box,
+main .gsc-comment > div,
+main .gsc-reply-box,
+main .gsc-reactions-button,
+main .gsc-comment-box-textarea,
+main .btn {
+  border-radius: 0.5rem;
+}

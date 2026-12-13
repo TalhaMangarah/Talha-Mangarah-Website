@@ -1,27 +1,29 @@
 ---
-const today = new Date();
+import Icon from "./Icon.astro";
+import { SOCIALS, REPO_URL } from "../consts";
 ---
 
-<footer
-  class="pb-0.5 pt-2  text-center text-sm font-light text-white/60"
->
+<footer class="site-footer">
+  <div class="socials">
+    {SOCIALS.map((s) => (
+      <a
+        href={s.href}
+        aria-label={s.name}
+        title={s.name}
+        rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
+      >
+        <Icon name={s.icon} size={18} />
+      </a>
+    ))}
+  </div>
   <p>
-    Powered by
-    <a
-      href="https://astro.build/"
-      rel="noopener noreferrer"
-      target="_blank"
-      class="hover:text-neutral-200 hover:underline">Astro</a
-    >
-    - View code on
-    <a
-      href="https://github.com/TalhaMangarah/Talha-Mangarah-Website"
-      rel="noopener noreferrer"
-      target="_blank"
-      class="hover:text-neutral-200 hover:underline">GitHub</a
-    >
-  </p>
-  <p>
-    &copy; {today.getFullYear()} Talha Mangarah
+    &copy; {new Date().getFullYear()} Talha Mangarah · Built with{" "}
+    <a href="https://astro.build/" rel="noopener noreferrer">
+      Astro
+    </a>
+    {" · "}
+    <a href={REPO_URL} rel="noopener noreferrer">
+      Source on GitHub
+    </a>
   </p>
 </footer>

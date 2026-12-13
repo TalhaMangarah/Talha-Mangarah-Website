@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "short_name": "",
+  "name": "Talha Mangarah",
+  "short_name": "Talha",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#100030",
-  "background_color": "#100030",
+  "theme_color": "#0c0a14",
+  "background_color": "#0c0a14",
   "display": "standalone"
 }

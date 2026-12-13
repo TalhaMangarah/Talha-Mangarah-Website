@@ -1,26 +1,25 @@
 ---
-import BaseHead from "../../components/BaseHead.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
-// import { getCollection } from "astro:content";
-import PostCard from "../../components/PostCard.astro";
+import Base from "../../layouts/Base.astro";
+import PostList from "../../components/PostList.astro";
+import { getPosts, getTags, tagSlug } from "../../lib/posts";
+
+const posts = await getPosts();
+const tags = getTags(posts);
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <BaseHead title={`${SITE_TITLE} | Blog`} description={SITE_DESCRIPTION} />
-  </head>
-  <body
-    class="flex overflow-y-auto h-full min-h-screen flex-row justify-center bg-primary px-4 py-4 text-white antialiased md:px-6 md:py-4"
-  >
-    <div class="flex w-full max-w-4xl flex-col">
-      <Header />
-      <main class="flex flex-grow flex-col mt-2 mb-2 md:my-2">
-        <PostCard />
-      </main>
-      <Footer />
-    </div>
-  </body>
-</html>
+<Base title="Blog | Talha Mangarah" description="Guides and notes on self-hosting, homelab and software.">
+  <h1>Blog</h1>
+  <p class="muted">
+    Guides and notes, mostly self-hosting and homelab. <a href="/rss.xml">RSS feed</a>.
+  </p>
+  <ul class="tags">
+    {[...tags].map(([tag, tagged]) => (
+      <li>
+        <a href={`/blog/tags/${tagSlug(tag)}/`}>
+          #{tag} <span class="muted">{tagged.length}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <PostList posts={posts} />
+</Base>
